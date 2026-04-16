@@ -44,7 +44,7 @@ export default async function Home({ searchParams }: HomeProps) {
     <main className="mx-auto w-full max-w-6xl p-6 md:p-10">
       <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-semibold">Web Tracking Sera</h1>
+          <h1 className="text-2xl font-semibold text-red-500">Web Tracking Sera</h1>
           <p className="text-sm text-zinc-600">
             Live visitor stats for <span className="font-medium">{appId}</span>
           </p>
