@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Web Tracking Sera
 
-## Getting Started
+Unified tracking backend + dashboard for `personal-portfolio-main` and future apps (food app, todo app).
 
-First, run the development server:
+## Features
+
+- `POST /api/track/visit` records a visit and sends one email alert per new session
+- `POST /api/track/event` records user interaction events
+- `GET /api/stats/overview` provides summary stats and recent sessions
+- `GET /api/stats/session/:sessionId` provides event timeline for one session
+- `/` dashboard shows unique visitors, top events, and recent sessions
+- `/session/:sessionId` shows what that visitor viewed/clicked
+
+## Setup
+
+1. Copy `.env.example` to `.env.local`
+2. Fill Atlas and Resend credentials
+3. Run:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## API payloads
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### Track visit
 
-## Learn More
+`POST /api/track/visit`
 
-To learn more about Next.js, take a look at the following resources:
+```json
+{
+  "appId": "personal-portfolio-main",
+  "sessionId": "s_abc123",
+  "visitorId": "v_abc123",
+  "path": "/",
+  "referrer": "",
+  "timezone": "Asia/Kolkata",
+  "screen": "1920x1080",
+  "eventAt": "2026-04-16T10:00:00.000Z"
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+### Track event
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+`POST /api/track/event`
 
-## Deploy on Vercel
+```json
+{
+  "appId": "personal-portfolio-main",
+  "sessionId": "s_abc123",
+  "visitorId": "v_abc123",
+  "eventName": "resume_click",
+  "path": "/",
+  "metadata": {
+    "source": "header"
+  },
+  "eventAt": "2026-04-16T10:05:00.000Z"
+}
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Vercel deploy
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Push this project to GitHub.
+2. Import to Vercel.
+3. Add all `.env.example` keys in Vercel Project Settings -> Environment Variables.
+4. Deploy.
+5. Set `VITE_TRACKING_API_BASE_URL` in the portfolio app to your deployed Vercel URL.
